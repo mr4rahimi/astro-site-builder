@@ -1,0 +1,171 @@
+---
+type CostRow = {
+  service: string;
+  price: string;
+  note?: string;
+};
+
+type Props = {
+  title?: string;
+  rows?: CostRow[];
+  disclaimer?: string;
+};
+
+const defaultRows: CostRow[] = [
+  {
+    service: "عیب‌یابی و بررسی اولیه",
+    price: "رایگان",
+    note: "در صورت انجام تعمیر",
+  },
+  {
+    service: "تعمیر برد اصلی",
+    price: "از ۸۰۰٬۰۰۰ تومان",
+  },
+  {
+    service: "تعویض قطعات اورجینال",
+    price: "بسته به مدل دستگاه",
+  },
+  {
+    service: "تعمیر نرم‌افزاری",
+    price: "از ۳۵۰٬۰۰۰ تومان",
+  },
+  {
+    service: "تعویض باتری",
+    price: "از ۶۰۰٬۰۰۰ تومان",
+  },
+  {
+    service: "تعمیر نمایشگر",
+    price: "پس از بررسی اعلام می‌شود",
+  },
+];
+
+const {
+  title = "جدول هزینه‌های تعمیرات سامسونگ",
+  rows = defaultRows,
+  disclaimer = "هزینه نهایی پس از عیب‌یابی دقیق و با توجه به مدل دستگاه اعلام می‌شود.",
+} = Astro.props as Props;
+---
+
+<section class="cost">
+  <header class="cost__head">
+    <h2 class="cost__title">{title}</h2>
+    <p class="cost__lead">
+      شفافیت در هزینه‌ها، قبل از شروع تعمیر
+    </p>
+  </header>
+
+  <div class="cost__wrap" role="region" aria-label={title} tabindex="0">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>نوع خدمت</th>
+          <th class="price-col">هزینه تقریبی</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {rows.map((r: CostRow) => (
+          <tr>
+            <td>
+              <strong>{r.service}</strong>
+              {r.note && <div class="note">{r.note}</div>}
+            </td>
+            <td class="price">{r.price}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="cost__disclaimer">{disclaimer}</p>
+</section>
+
+<style>
+  .cost { margin-top: 28px; }
+
+  .cost__head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cost__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .cost__lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .cost__wrap {
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background:
+      radial-gradient(900px 260px at 12% 0%, rgba(11,18,32,0.05), transparent 60%),
+      #fff;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+
+  .tbl th,
+  .tbl td {
+    padding: 14px;
+    border-bottom: 1px solid rgba(11,18,32,0.08);
+    text-align: right;
+    vertical-align: top;
+  }
+
+  .tbl thead th {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-weight: 900;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .tbl tbody tr:hover td {
+    background: rgba(11,18,32,0.02);
+  }
+
+  .price-col {
+    width: 200px;
+  }
+
+  .price {
+    font-weight: 900;
+    color: rgba(197,0,0,0.95);
+    white-space: nowrap;
+  }
+
+  .note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .cost__disclaimer {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  @media (min-width: 900px) {
+    .tbl { min-width: 0; }
+  }
+</style>

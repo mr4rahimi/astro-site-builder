@@ -1,0 +1,19 @@
+{
+  "name": "astro-cms-starter",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@iconify-json/simple-icons": "^1.2.68",
+    "astro": "^5.16.15",
+    "astro-icon": "^1.1.5"
+  },
+  "devDependencies": {
+    "decap-server": "^3.5.0"
+  }
+}

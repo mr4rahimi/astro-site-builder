@@ -1,0 +1,456 @@
+---
+const nav = [
+  { label: "صفحه اصلی", href: "/" },
+  { label: "خدمات", href: "/services/" },
+  { label: "بلاگ", href: "/blog/" },
+  { label: "درباره ما", href: "/about/" },
+  { label: "تماس با ما", href: "/contact/" },
+];
+
+const siteTitle = "نمایندگی تعمیرات سامسونگ";
+const logoText = "S";
+
+const phone = "02191300348";
+const phoneHref = `tel:${phone}`;
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <!-- Desktop -->
+    <div class="desktop">
+      <!-- Right: Brand -->
+      <div class="right">
+        <a class="brand" href="/" aria-label="صفحه اصلی">
+          <span class="brand-mark" aria-hidden="true">{logoText}</span>
+          <span class="brand-text">{siteTitle}</span>
+        </a>
+      </div>
+
+      <!-- Center: Nav -->
+      <nav class="center" aria-label="منوی اصلی">
+        <ul class="nav">
+          {nav.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Left: Call -->
+      <div class="left">
+        <a class="call-btn" href={phoneHref} aria-label={`تماس با شماره ${phone}`}>
+          تماس مستقیم
+          <span class="call-num">{phone}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile (Burger LEFT, Brand RIGHT) -->
+    <div class="mobile">
+      <button class="burger" type="button" aria-label="باز کردن منو" aria-expanded="false" data-burger>
+        <span class="burger-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <a class="brand" href="/" aria-label="صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">{logoText}</span>
+        <span class="brand-text">{siteTitle}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer" data-drawer aria-hidden="true">
+    <button class="drawer-backdrop" type="button" aria-label="بستن" data-backdrop></button>
+
+    <div class="drawer-panel" role="dialog" aria-label="منوی موبایل">
+      <div class="drawer-head">
+        <span class="drawer-title">منو</span>
+        <button class="drawer-close" type="button" aria-label="بستن منو" data-close>✕</button>
+      </div>
+
+      <nav aria-label="منوی موبایل">
+        <ul class="drawer-nav">
+          {nav.map((item) => (
+            <li>
+              <a class="drawer-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="drawer-foot">
+        <a class="drawer-call" href={phoneHref} aria-label={`تماس با شماره ${phone}`}>
+          تماس مستقیم
+          <span class="drawer-call-num">{phone}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile bottom fixed call button -->
+<a class="mobile-callbar" href={phoneHref} aria-label={`تماس مستقیم با ${phone}`}>
+  تماس مستقیم
+  <span class="mobile-callbar-num">{phone}</span>
+</a>
+
+<script is:inline>
+  const header = document.querySelector("[data-header]");
+  const burger = document.querySelector("[data-burger]");
+  const drawer = document.querySelector("[data-drawer]");
+  const closeBtn = document.querySelector("[data-close]");
+  const backdrop = document.querySelector("[data-backdrop]");
+
+  // Sticky glass on scroll
+  const onScroll = () => {
+    const scrolled = window.scrollY > 8;
+    header.classList.toggle("is-scrolled", scrolled);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Drawer helpers
+  const openDrawer = () => {
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    burger.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("no-scroll");
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    burger.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("no-scroll");
+  };
+
+  burger?.addEventListener("click", () => {
+    drawer.classList.contains("open") ? closeDrawer() : openDrawer();
+  });
+
+  closeBtn?.addEventListener("click", closeDrawer);
+  backdrop?.addEventListener("click", closeDrawer);
+
+  // Close on ESC
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+  });
+
+  // Close after click on a link
+  drawer?.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a) closeDrawer();
+  });
+</script>
+
+<style>
+  :global(html.no-scroll),
+  :global(html.no-scroll body) {
+    overflow: hidden;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  /* Default (top): subtle */
+  .site-header {
+    background: rgba(255,255,255,0.0);
+  }
+
+  /* Scrolled: glass */
+  .site-header.is-scrolled {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(24,24,27,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 16px;
+  }
+
+  /* Desktop layout */
+  .desktop {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .right, .left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .right { justify-content: flex-start; }
+  .left  { justify-content: flex-end; }
+  .center { flex: 2; display: flex; justify-content: center; }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(24,24,27,0.06);
+  }
+
+  .brand-text {
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .nav {
+    list-style: none;
+    display: inline-flex;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    border-radius: 18px;
+    background: rgba(24,24,27,0.04);
+    border: 1px solid rgba(24,24,27,0.06);
+    padding: 6px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: rgba(24,24,27,0.9);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+
+  .nav-link:hover {
+    background: rgba(255,255,255,0.75);
+    transform: translateY(-1px);
+  }
+
+  .call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.95);
+    background: rgb(198, 0, 0);
+    border: 1px solid rgba(24,24,27,0.08);
+    font-weight: 900;
+    white-space: nowrap;
+    transition: transform 150ms ease, background 150ms ease;
+  }
+  .call-btn:hover {
+    color: rgb(0, 0, 0);
+    background: rgba(24,24,27,0.09);
+    transform: translateY(-1px);
+  }
+  .call-num {
+    font-weight: 800;
+    opacity: 0.8;
+    font-size: 13px;
+    direction: ltr;
+  }
+
+  /* Mobile top row */
+  .mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .burger {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(24,24,27,0.10);
+    background: rgba(255,255,255,0.65);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .burger span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: rgba(24,24,27,0.85);
+    border-radius: 999px;
+  }
+
+  /* Drawer */
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+
+
+  .drawer.open { pointer-events: auto; }
+
+  .drawer[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+
+  .drawer-backdrop {
+    z-index: 1;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity 180ms ease;
+    border: 0;
+  }
+
+  .drawer-panel {
+    z-index: 2;
+    pointer-events: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(88vw, 360px);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-left: 1px solid rgba(24,24,27,0.10);
+    transform: translateX(101%);
+    transition: transform 220ms ease;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .drawer.open .drawer-panel { transform: translateX(0); }
+  .drawer.open .drawer-backdrop { opacity: 1; }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 10px;
+  }
+
+  .drawer-title { font-weight: 900; }
+  .drawer-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 1px solid rgba(24,24,27,0.10);
+    background: rgba(255,255,255,0.75);
+  }
+
+  .drawer-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: rgba(24,24,27,0.92);
+    font-weight: 800;
+    background: rgba(24,24,27,0.04);
+    border: 1px solid rgba(24,24,27,0.06);
+  }
+
+  .drawer-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(24,24,27,0.08);
+  }
+
+  .drawer-call {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: rgba(24,24,27,0.95);
+    background: rgba(24,24,27,0.06);
+    border: 1px solid rgba(24,24,27,0.08);
+    font-weight: 900;
+  }
+  .drawer-call-num {
+    direction: ltr;
+    font-weight: 800;
+    opacity: 0.85;
+    font-size: 13px;
+  }
+
+  /* Mobile bottom call bar */
+  .mobile-callbar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.95);
+    background: rgb(197, 0, 0);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(24,24,27,0.10);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    font-weight: 900;
+  }
+
+  .mobile-callbar-num {
+    direction: ltr;
+    font-weight: 900;
+    opacity: 0.9;
+    font-size: 14px;
+  }
+
+  /* Responsive */
+  @media (min-width: 1024px) {
+    .desktop { display: flex; }
+    .mobile { display: none; }
+    .mobile-callbar { display: none; }
+    .drawer { display: none; }
+  }
+</style>

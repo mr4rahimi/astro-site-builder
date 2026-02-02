@@ -1,0 +1,180 @@
+---
+type Props = {
+  title?: string;
+  items?: string[];
+  content?: string[];
+};
+
+const {
+  title = "چرا نمایندگی تعمیرات سامسونگ؟",
+  items = [],
+  content = [],
+} = Astro.props as Props;
+---
+
+
+<section class="why">
+  <header class="why__head">
+    <h2 class="why__title">{title}</h2>
+    <p class="why__lead">
+      دریافت خدمات استاندارد، شفاف و مطمئن با تکنسین‌های آموزش‌دیده و قطعات اورجینال
+    </p>
+  </header>
+
+  <div class="why__grid">
+    <!-- Benefits -->
+    <div class="card card--benefits">
+      <div class="card__head">
+        <h3 class="card__title">مزایای انتخاب نمایندگی</h3>
+        <span class="card__tag">SAMSUNG</span>
+      </div>
+
+      <ul class="benefits" aria-label="مزایا">
+        {items.map((t: string) => (
+          <li class="benefit">
+            <span class="tick" aria-hidden="true">✓</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Description -->
+    <div class="card card--content">
+      <h3 class="card__title">چرا انتخاب نمایندگی مهم است؟</h3>
+
+      <div class="content">
+        {content.map((p: string) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why {
+    margin-top: 28px;
+  }
+
+  .why__head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .why__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .why__lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 72ch;
+  }
+
+  .why__grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .card {
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 0;
+  }
+
+  .card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .card__tag {
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(197,0,0,0.10);
+    border: 1px solid rgba(197,0,0,0.18);
+    color: rgba(197,0,0,0.95);
+    direction: ltr;
+  }
+
+  /* Benefits card */
+  .card--benefits {
+    padding-bottom: 14px;
+    background:
+      radial-gradient(700px 200px at 80% 0%, rgba(197,0,0,0.10), transparent 55%),
+      #fff;
+  }
+
+  .benefits {
+    list-style: none;
+    padding: 14px;
+    margin: 10px 0 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    background: rgba(11,18,32,0.03);
+    border: 1px solid rgba(11,18,32,0.06);
+  }
+
+  .tick {
+    width: 26px;
+    height: 26px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(197,0,0,0.12);
+    color: rgba(197,0,0,0.95);
+    font-weight: 900;
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+
+  /* Content card */
+  .card--content {
+    padding: 14px;
+    background:
+      radial-gradient(900px 240px at 10% 0%, rgba(11,18,32,0.06), transparent 60%),
+      #fff;
+  }
+
+  .content p {
+    margin: 10px 0 0;
+    color: rgba(11,18,32,0.80);
+    line-height: 2;
+    font-size: 14px;
+  }
+  .content p:first-child { margin-top: 12px; }
+
+  @media (min-width: 980px) {
+    .why__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+    .card { height: 100%; }
+  }
+</style>

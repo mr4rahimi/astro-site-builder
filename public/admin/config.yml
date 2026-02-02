@@ -1,0 +1,66 @@
+local_backend: true
+
+backend:
+  name: git-gateway
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "services"
+    label: "صفحات خدمات"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    extension: "md"
+    summary: "{{title}} — /services/{{slug}}/"
+    fields:
+      - { name: "title", label: "عنوان", widget: "string" }
+      - { name: "slug", label: "اسلاگ", widget: "string", hint: "مثال: samsung-fridge-repair" }
+
+      - name: "featuredImage"
+        label: "عکس شاخص"
+        widget: "image"
+
+      - { name: "featuredImageAlt", label: "Alt تصویر", widget: "string", required: false }
+
+      - { name: "intro", label: "پاراگراف اول (خلاصه)", widget: "text" }
+
+      - { name: "locationName", label: "لوکیشن/شهر", widget: "string", required: false }
+      - { name: "mapEmbedUrl", label: "لینک یا Embed نقشه", widget: "string", required: false }
+
+      - { name: "features", label: "ویژگی‌ها", widget: "list", required: false }
+      - { name: "commonIssues", label: "خلاصه ایرادات رایج", widget: "list", required: false }
+
+      - name: "orderSteps"
+        label: "مراحل ثبت سفارش"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "title", label: "عنوان مرحله", widget: "string" }
+          - { name: "desc", label: "توضیح مرحله", widget: "text" }
+
+      - name: "costTable"
+        label: "جدول هزینه"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "service", label: "نوع خدمت", widget: "string" }
+          - { name: "price", label: "هزینه", widget: "string" }
+          - { name: "note", label: "یادداشت", widget: "string", required: false }
+
+      - name: "faq"
+        label: "سوالات متداول"
+        widget: "list"
+        required: false
+        fields:
+          - { name: "q", label: "سوال", widget: "string" }
+          - { name: "a", label: "پاسخ (HTML مجاز)", widget: "text" }
+
+      - { name: "metaTitle", label: "Meta Title", widget: "string", required: false }
+      - { name: "metaDescription", label: "Meta Description", widget: "text", required: false }
+
+      - { name: "body", label: "متن کامل سرویس", widget: "markdown" }

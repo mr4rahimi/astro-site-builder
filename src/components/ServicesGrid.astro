@@ -1,0 +1,226 @@
+---
+type ServiceItem = {
+  title: string;
+  href: string;
+  imageSrc: string;
+  imageAlt?: string;
+  excerpt?: string;
+  badge?: string;
+};
+
+type Props = {
+  title?: string;
+  subtitle?: string;
+  items: ServiceItem[];
+};
+
+const {
+  title = "خدمات نمایندگی تعمیرات سامسونگ",
+  subtitle = "برای مشاهده جزئیات هر خدمت، وارد صفحه مربوطه شوید.",
+  items,
+} = Astro.props as Props;
+---
+
+<section class="sg" aria-label={title}>
+  <header class="sg__head">
+    <div>
+      <h2 class="sg__title">{title}</h2>
+      {subtitle && <p class="sg__subtitle">{subtitle}</p>}
+    </div>
+
+    <a class="sg__all" href="/services/">مشاهده همه خدمات</a>
+  </header>
+
+  <div class="sg__grid">
+    {items.map((s: ServiceItem) => (
+      <article class="card">
+        <a class="card__media" href={s.href} aria-label={`مشاهده ${s.title}`}>
+          <img
+            src={s.imageSrc}
+            alt={s.imageAlt ?? s.title}
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          {s.badge && <span class="card__badge">{s.badge}</span>}
+        </a>
+
+        <div class="card__body">
+          <h3 class="card__title">
+            <a href={s.href}>{s.title}</a>
+          </h3>
+
+          {s.excerpt && <p class="card__excerpt">{s.excerpt}</p>}
+
+          <div class="card__actions">
+            <a class="card__btn" href={s.href} aria-label={`مشاهده خدمت ${s.title}`}>
+              مشاهده
+              <span class="card__arrow" aria-hidden="true">←</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .sg { margin-top: 28px; }
+
+  .sg__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sg__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .sg__subtitle {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 72ch;
+  }
+
+  .sg__all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(11,18,32,0.10);
+    background: rgba(11,18,32,0.03);
+    font-weight: 900;
+    color: rgba(11,18,32,0.90);
+    transition: transform 160ms ease, background 160ms ease;
+  }
+  .sg__all:hover { transform: translateY(-1px); background: rgba(11,18,32,0.05); }
+
+  .sg__grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background:
+      radial-gradient(900px 240px at 12% 0%, rgba(11,18,32,0.05), transparent 60%),
+      #fff;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.01);
+    transition: transform 220ms ease;
+  }
+
+  .card:hover .card__media img {
+    transform: scale(1.04);
+  }
+
+  .card__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 7px 10px;
+    border-radius: 999px;
+    color: rgba(255,255,255,0.95);
+    background: rgba(197,0,0,0.92);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .card__body {
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.8;
+  }
+
+  .card__title a {
+    color: rgba(11,18,32,0.92);
+    text-decoration: none;
+  }
+
+  .card__excerpt {
+    margin: 0;
+    color: rgba(11,18,32,0.78);
+    line-height: 2;
+    font-size: 14px;
+  }
+
+  .card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: rgba(255,255,255,0.95);
+    font-weight: 900;
+    border: 1px solid rgba(11,18,32,0.08);
+    text-decoration: none;
+    transition: transform 160ms ease, filter 160ms ease;
+  }
+
+  .card__btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+  }
+
+  .card__arrow {
+    direction: ltr;
+    font-weight: 900;
+  }
+
+  @media (min-width: 700px) {
+    .sg__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .sg__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

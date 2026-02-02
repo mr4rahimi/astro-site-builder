@@ -1,0 +1,211 @@
+---
+const {
+  title,
+  subtitle,
+  ctaLabel = "تماس مستقیم",
+  phone = "",
+  imageSrc,
+  imageAlt = "",
+} = Astro.props;
+
+const phoneHref = phone ? `tel:${phone}` : "#";
+---
+
+<section class="hero" aria-label="Hero">
+  <div class="hero__bg">
+    <div class="hero__container">
+      <div class="hero__grid">
+        <!-- Media (Desktop: left | Mobile: top) -->
+        <div class="hero__media">
+          <div class="hero__imageWrap">
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              width="1200"
+              height="800"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Content (Desktop: right | Mobile: bottom) -->
+        <div class="hero__content">
+          <h1 class="hero__title">{title}</h1>
+
+          {subtitle && <p class="hero__subtitle">{subtitle}</p>}
+
+          <div class="hero__actions">
+            <a class="hero__btn" href={phoneHref} aria-label={`تماس مستقیم با ${phone}`}>
+              <span class="hero__btnLabel">{ctaLabel}</span>
+              {phone && <span class="hero__btnNum">{phone}</span>}
+            </a>
+          </div>
+
+          <div class="hero__badges" aria-label="ویژگی‌ها">
+            <span class="badge">تعمیر تخصصی</span>
+            <span class="badge">قطعات اورجینال</span>
+            <span class="badge">پاسخگویی سریع</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero__bg {
+    border-radius: 22px;
+    padding: 16px;
+    background: radial-gradient(1200px 400px at 80% 0%, rgba(197,0,0,0.22), transparent 60%),
+                radial-gradient(900px 360px at 10% 30%, rgba(17,24,39,0.18), transparent 55%),
+                linear-gradient(135deg, rgba(11,18,32,1), rgba(17,24,39,1));
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .hero__container {
+    padding: 10px;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 14px;
+    align-items: center;
+  }
+
+  /* Media top on mobile */
+  .hero__media {
+    order: 1;
+  }
+
+  /* Content bottom on mobile */
+  .hero__content {
+    order: 2;
+    color: rgba(255,255,255,0.92);
+    padding: 10px 10px 14px;
+  }
+
+  .hero__title {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3.2vw, 34px);
+    line-height: 1.35;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .hero__subtitle {
+    margin: 0 0 14px;
+    color: rgba(255,255,255,0.78);
+    font-size: 15px;
+    line-height: 2;
+    max-width: 62ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: rgba(255,255,255,0.95);
+    font-weight: 900;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: transform 160ms ease, filter 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hero__btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.03);
+  }
+
+  .hero__btnNum {
+    direction: ltr;
+    font-weight: 900;
+    font-size: 13px;
+    opacity: 0.92;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.16);
+  }
+
+  .hero__btnSecondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.92);
+    font-weight: 900;
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .hero__btnSecondary:hover {
+    transform: translateY(-1px);
+    background: rgba(255,255,255,0.14);
+  }
+
+  .hero__badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 7px 10px;
+    border-radius: 999px;
+  }
+
+  .hero__imageWrap {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero__imageWrap img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.01);
+  }
+
+  /* Desktop: image left, content right */
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      padding: 6px;
+    }
+
+    .hero__media { order: 1; }
+    .hero__content { order: 2; padding: 18px 8px 18px 18px; }
+
+    /* image left */
+    .hero__grid {
+      direction: ltr;
+    }
+    .hero__content {
+      direction: rtl;
+    }
+  }
+</style>

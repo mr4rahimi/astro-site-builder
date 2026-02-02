@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+import StepsTable from "../../components/StepsTable.astro";
+import CostTable from "../../components/CostTable.astro";
+import Faq from "../../components/Faq.astro";
+
+type ServiceEntry = CollectionEntry<"services">;
+
+export async function getStaticPaths() {
+  const services = await getCollection("services");
+  return services.map((entry: ServiceEntry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: ServiceEntry };
+
+const { Content } = await entry.render();
+const data = entry.data;
+
+const title = data.metaTitle ?? data.title;
+const description = data.metaDescription ?? data.intro;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="service">
+    <header class="hero">
+      <div class="hero__grid">
+        <div class="hero__content">
+          <h1>{data.title}</h1>
+          <p class="lead">{data.intro}</p>
+        </div>
+
+        <div class="hero__media">
+          <img
+            src={data.featuredImage}
+            alt={data.featuredImageAlt ?? data.title}
+            width="1200"
+            height="800"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </header>
+
+    <section class="body">
+      <Content />
+    </section>
+
+    {data.orderSteps.length > 0 && (
+      <StepsTable
+        title="مراحل ثبت سفارش و تعمیر"
+        rows={data.orderSteps.map((s: { title: string; desc: string }) => ({
+          step: s.title,
+          desc: s.desc,
+        }))}
+      />
+    )}
+
+    {data.costTable.length > 0 && (
+      <CostTable
+        title="جدول هزینه‌ها"
+        rows={data.costTable}
+        disclaimer="هزینه نهایی پس از عیب‌یابی دقیق اعلام می‌شود."
+      />
+    )}
+
+    {data.faq.length > 0 && (
+      <Faq title="سوالات متداول" items={data.faq} />
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .hero {
+    margin-top: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    padding: 14px;
+  }
+  .hero__grid {
+    display: grid;
+    gap: 14px;
+    align-items: center;
+  }
+  .hero__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(11,18,32,0.08);
+    display: block;
+  }
+  h1 { margin: 0 0 8px; font-weight: 900; font-size: 24px; }
+  .lead { margin: 0; color: var(--muted); line-height: 2; }
+
+  .body {
+    margin-top: 18px;
+    line-height: 2;
+    color: rgba(11,18,32,0.85);
+  }
+
+  @media (min-width: 980px) {
+    .hero__grid { grid-template-columns: 1.05fr 0.95fr; }
+  }
+</style>

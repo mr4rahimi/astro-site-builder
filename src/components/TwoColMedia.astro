@@ -1,0 +1,165 @@
+---
+type Props = {
+  title: string;
+  html: string;              // توضیحات با HTML (می‌تونی داخلش h3/h4/ul/li بذاری)
+  imageSrc: string;
+  imageAlt?: string;
+  reverse?: boolean;         // اگر true => تصویر راست / متن چپ
+  badge?: string;            // اختیاری
+};
+
+const {
+  title,
+  html,
+  imageSrc,
+  imageAlt = "",
+  reverse = false,
+  badge,
+} = Astro.props as Props;
+---
+
+<section class={`tc ${reverse ? "tc--reverse" : ""}`}>
+  <div class="tc__wrap">
+    <div class="tc__grid">
+      <!-- Content -->
+      <div class="tc__content">
+        {badge && <span class="tc__badge">{badge}</span>}
+        <h2 class="tc__title">{title}</h2>
+
+        <div class="tc__html" set:html={html} />
+      </div>
+
+      <!-- Media -->
+      <div class="tc__media">
+        <div class="tc__image">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tc { margin-top: 28px; }
+
+  .tc__wrap {
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background:
+      radial-gradient(900px 260px at 12% 0%, rgba(11,18,32,0.05), transparent 60%),
+      #fff;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .tc__grid {
+    display: grid;
+    gap: 14px;
+    padding: 14px;
+    align-items: center;
+  }
+
+  .tc__content {
+    padding: 6px 6px 10px;
+  }
+
+  .tc__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(197,0,0,0.10);
+    border: 1px solid rgba(197,0,0,0.18);
+    color: rgba(197,0,0,0.95);
+    margin-bottom: 10px;
+  }
+
+  .tc__title {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    line-height: 1.6;
+  }
+
+  /* HTML content styling (safe, SEO-friendly) */
+  .tc__html {
+    color: rgba(11,18,32,0.82);
+    line-height: 2;
+    font-size: 14px;
+  }
+
+  .tc__html :global(p) { margin: 10px 0 0; }
+  .tc__html :global(p:first-child) { margin-top: 0; }
+
+  .tc__html :global(h3) {
+    margin: 14px 0 8px;
+    font-size: 16px;
+    font-weight: 900;
+    color: rgba(11,18,32,0.92);
+  }
+
+  .tc__html :global(h4) {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 900;
+    color: rgba(11,18,32,0.92);
+  }
+
+  .tc__html :global(ul) {
+    margin: 12px 0 0;
+    padding: 0 18px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .tc__html :global(li) {
+    background: rgba(11,18,32,0.03);
+    border: 1px solid rgba(11,18,32,0.06);
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .tc__media { padding: 6px; }
+
+  .tc__image {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(11,18,32,0.08);
+    background: rgba(11,18,32,0.03);
+  }
+
+  .tc__image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 980px) {
+    .tc__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      padding: 18px;
+      gap: 18px;
+    }
+
+    /* Default: content right, image left (RTL natural) */
+    .tc__content { order: 1; }
+    .tc__media { order: 2; }
+
+    /* reverse: image right, content left */
+    .tc--reverse .tc__content { order: 2; }
+    .tc--reverse .tc__media { order: 1; }
+  }
+</style>

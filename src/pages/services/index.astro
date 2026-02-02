@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import ServicesGrid from "../../components/ServicesGrid.astro";
+
+type ServiceEntry = CollectionEntry<"services">;
+
+const services = await getCollection("services");
+
+const items = services.map((s: ServiceEntry) => ({
+  title: s.data.title,
+  href: `/services/${s.data.slug}/`,
+  imageSrc: s.data.featuredImage,
+  imageAlt: s.data.featuredImageAlt ?? s.data.title,
+  excerpt: s.data.intro,
+}));
+---
+
+<BaseLayout title="خدمات" description="لیست خدمات و سرویس‌های تعمیرات">
+  <ServicesGrid title="خدمات" subtitle="یک خدمت را انتخاب کنید" items={items} />
+</BaseLayout>

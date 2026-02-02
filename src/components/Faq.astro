@@ -1,0 +1,159 @@
+---
+type FaqItem = {
+  q: string;
+  a: string; // می‌تونی داخل جواب HTML ساده هم بذاری (مثل <strong>)
+};
+
+type Props = {
+  title?: string;
+  items: FaqItem[];
+  showSchema?: boolean; // پیشفرض true
+};
+
+const {
+  title = "سوالات متداول",
+  items,
+  showSchema = true,
+} = Astro.props as Props;
+
+// Escape minimal for JSON-LD safety (بدون کتابخونه)
+const esc = (s: string) =>
+  s
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n");
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": items.map((it) => ({
+    "@type": "Question",
+    "name": it.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": it.a,
+    },
+  })),
+};
+
+// JSON-LD string
+const schemaJson = JSON.stringify(faqSchema)
+  // برای اطمینان از شکستن اسکریپت
+  .replace(/</g, "\\u003c");
+---
+
+<section class="faq" aria-label={title}>
+  <header class="faq__head">
+    <h2 class="faq__title">{title}</h2>
+    <p class="faq__lead">پاسخ سوالات پرتکرار کاربران</p>
+  </header>
+
+  <div class="faq__list">
+    {items.map((it: FaqItem) => (
+      <details class="faq__item">
+        <summary class="faq__q">
+          <span>{it.q}</span>
+          <span class="faq__icon" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="faq__a" set:html={it.a} />
+      </details>
+    ))}
+  </div>
+
+  {showSchema && (
+    <script type="application/ld+json" set:html={schemaJson} />
+  )}
+</section>
+
+<style>
+  .faq { margin-top: 28px; }
+
+  .faq__head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .faq__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .faq__lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .faq__item {
+    border-radius: 22px;
+    border: 1px solid rgba(11,18,32,0.08);
+    background:
+      radial-gradient(900px 240px at 12% 0%, rgba(11,18,32,0.05), transparent 60%),
+      #fff;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .faq__q {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 900;
+    line-height: 1.9;
+    color: rgba(11,18,32,0.92);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* remove default marker */
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q::marker { content: ""; }
+
+  .faq__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(197,0,0,0.10);
+    border: 1px solid rgba(197,0,0,0.16);
+    color: rgba(197,0,0,0.95);
+    font-weight: 900;
+    flex: 0 0 auto;
+    transition: transform 180ms ease;
+  }
+
+  .faq__a {
+    padding: 0 14px 14px;
+    color: rgba(11,18,32,0.80);
+    line-height: 2;
+    font-size: 14px;
+  }
+
+  .faq__a :global(p) { margin: 10px 0 0; }
+  .faq__a :global(p:first-child) { margin-top: 0; }
+  .faq__a :global(strong) { color: rgba(11,18,32,0.92); }
+
+  details[open] .faq__icon {
+    transform: rotate(45deg);
+  }
+
+  /* subtle divider when open */
+  details[open] .faq__q {
+    border-bottom: 1px solid rgba(11,18,32,0.08);
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+const { title } = Astro.props;
+---
+
+<section style="margin-top:28px;">
+  {title && <h2 style="margin:0 0 12px;font-size:22px;">{title}</h2>}
+  <div style="background: rgba(11,18,32,0.03); border: 1px solid rgba(11,18,32,0.06); border-radius: var(--radius); padding: 18px;">
+    <slot />
+  </div>
+</section>
